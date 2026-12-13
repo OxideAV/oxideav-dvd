@@ -71,7 +71,7 @@ impl Domain {
 /// `Resume` reports `None` too: the destination of an `RSM` is
 /// "wherever the matching `CallSS` was issued", which only the
 /// engine's own resume bookkeeping knows — see
-/// [`mpucoder-vmi-sum.html`]'s description of RSM ("resumes playback
+/// `mpucoder-vmi-sum.html`'s description of RSM ("resumes playback
 /// from the point of interruption").
 pub fn target_domain(action: &VmAction) -> Option<Domain> {
     match action {
@@ -221,7 +221,7 @@ pub enum LinkOutcome {
     /// command list keeps walking.
     Continue,
     /// Present cell `cell` of the **current** PGC (already
-    /// angle-resolved via [`Pgc::cell_for_angle`]).
+    /// angle-resolved via [`Pgc::cell_for_angle`](crate::ifo::Pgc::cell_for_angle)).
     PlayCell { cell: u8 },
     /// Enter the current PGC's post-command list (`LinkTailPGC`, or
     /// a next-cell / next-PG walk that ran off the end of the PGC).
@@ -1005,7 +1005,7 @@ impl PlannedCell {
 ///
 /// Starting at the title's entry PGC (per the VTS_PGCI category
 /// dword's entry flag + title number), each PGC contributes its
-/// angle-`angle` cell walk ([`Pgc::cell_walk`] — angle blocks
+/// angle-`angle` cell walk ([`Pgc::cell_walk`](crate::ifo::Pgc::cell_walk) — angle blocks
 /// contribute exactly one cell each), then the walk follows the PGC
 /// header's next-PGCN chain (`mpucoder-pgc.html` offset `0x009C`)
 /// until it ends (zero) or would revisit a PGC (a navigation loop a
@@ -1335,7 +1335,7 @@ pub struct StillClock {
 }
 
 impl StillClock {
-    /// Start the hold an authored [`StillTime`] calls for.
+    /// Start the hold an authored [`StillTime`](crate::ifo::StillTime) calls for.
     pub fn start(still: crate::ifo::StillTime) -> Self {
         let phase = match still {
             crate::ifo::StillTime::None => StillPhase::NotStill,

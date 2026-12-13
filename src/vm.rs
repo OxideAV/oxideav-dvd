@@ -1201,7 +1201,7 @@ impl Vm {
     /// the result, and crashing the VM on a malformed disc is a
     /// worse outcome than no-op'ing the divide). `Swp` returns the
     /// new destination value; the caller is responsible for writing
-    /// the swapped source back via [`Vm::set_swap_source`] when
+    /// the swapped source back via `Vm::set_swap_source` when
     /// `Swp` was the op.
     pub fn apply_set(op: SetOp, dst: u16, src: u16) -> u16 {
         match op {

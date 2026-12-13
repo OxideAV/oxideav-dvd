@@ -41,7 +41,7 @@
 //!
 //! ## Phase 3b — `mkv-output` feature (default off)
 //!
-//! Enable `mkv-output` to pull in [`pipeline::convert_dvd_to_mkv`],
+//! Enable `mkv-output` to pull in `pipeline::convert_dvd_to_mkv`,
 //! which walks a title's VOBs and writes a Matroska file with the
 //! PGC's chapter timeline. The feature pulls in `oxideav-mkv` as a
 //! runtime dependency; default builds (and default-feature CI) stay

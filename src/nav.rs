@@ -300,7 +300,7 @@ pub enum CallSSTarget {
 /// family, SetSystem, plain Set) are returned as named variants; the
 /// compound-operation families Type 4..6 (SetCLnk, CSetCLnk,
 /// CmpSetLnk) and the rare conditional forms are surfaced as
-/// [`NavInstruction::Compound`] with their classifier sub-fields
+/// `NavInstruction::Compound` with their classifier sub-fields
 /// pre-decoded but the inner sub-operations left to a Phase-3c
 /// executor.
 ///
@@ -406,7 +406,7 @@ pub enum NavInstruction {
     SetCLnk {
         set_op: SetOp,
         cmp_op: CmpOp,
-        /// Selector register (G<scr>) used as both SET destination
+        /// Selector register (`G<scr>`) used as both SET destination
         /// and CMP left-hand side. Always a GPRM (4-bit field).
         scr: Register,
         /// SET right-hand operand. Either `Register(srs)` (SET-dir

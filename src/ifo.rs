@@ -3414,7 +3414,7 @@ impl Pgc {
     ///
     /// The PGC-level UOP-prohibition mask follows the same 25-bit
     /// layout as the PCI / TT_SRPT levels; this accessor wraps the
-    /// raw word so callers can use named [`UserOp`] variants
+    /// raw word so callers can use named [`UserOp`](crate::uops::UserOp) variants
     /// instead of magic bit numbers. Per
     /// `docs/container/dvd/application/mpucoder-uops.html`, a set
     /// bit inhibits the associated control.
@@ -5117,7 +5117,7 @@ impl VtsIfo {
 ///     of the corresponding VTS IFO (`0` = unspecified, `1` = Karaoke).
 ///   - offset `8..EA-7`: raw copy of the VTS attribute block starting
 ///     at offset `0x0100` of the VTS IFO (usually `0x300` bytes long;
-///     equivalent to the buffer fed to [`parse_menu_attribute_block`] +
+///     equivalent to the buffer fed to `parse_menu_attribute_block` +
 ///     the title-side block that [`VtsiMat::parse`] already handles).
 ///
 /// We keep the attribute blob as raw bytes so callers that want the

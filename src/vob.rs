@@ -1759,7 +1759,7 @@ impl HighlightInfo {
 ///
 /// The remaining 14 bits of the raw `u16` are reserved; the typed
 /// view exposes the four documented states and preserves any
-/// reserved-bit content through [`HighlightStatus::raw`].
+/// reserved-bit content through `HighlightStatus::raw`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HighlightStatus {
     /// `00` — no highlight information for this VOBU.

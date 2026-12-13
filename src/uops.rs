@@ -4,12 +4,12 @@
 //!
 //! - `TT_SRPT` per-title: only bits `0` (`TimePlayOrSearch`) and `1`
 //!   (`PttPlayOrSearch`) — packed into the lower two bits of the
-//!   `title_type` byte (see [`DvdTitleEntry::title_type`] on
+//!   `title_type` byte (see [`DvdTitleEntry::title_type`](crate::ifo::DvdTitleEntry::title_type) on
 //!   `mpucoder-ifo_vmg.html`).
 //! - `PGC` per-program-chain: the full 25-bit map at PGC offset
-//!   `0x0008` ([`Pgc::prohibited_user_ops`]).
+//!   `0x0008` ([`Pgc::prohibited_user_ops`](crate::ifo::Pgc::prohibited_user_ops)).
 //! - `PCI` per-VOBU: the full 25-bit map at `PCI_GI 08`
-//!   ([`PciPacket::vobu_uop_ctl`]).
+//!   ([`PciPacket::vobu_uop_ctl`](crate::vob::PciPacket::vobu_uop_ctl)).
 //!
 //! The three masks are **OR-ed together** per
 //! `mpucoder-uops.html`: a set bit in *any* mask inhibits the
