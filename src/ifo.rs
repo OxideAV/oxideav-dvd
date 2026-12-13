@@ -6544,11 +6544,11 @@ mod tests {
         let srpt = VtsPttSrpt::parse(&b).unwrap();
         assert_eq!(srpt.title_count, 2);
         assert_eq!(srpt.titles.len(), 2);
-        for ti in 0..n_titles {
-            assert_eq!(srpt.titles[ti].chapters.len(), 5);
-            assert_eq!(srpt.titles[ti].chapters[0].pgcn, (ti + 1) as u16);
-            assert_eq!(srpt.titles[ti].chapters[0].pgn, 1);
-            assert_eq!(srpt.titles[ti].chapters[4].pgn, 5);
+        for (ti, title) in srpt.titles[..n_titles].iter().enumerate() {
+            assert_eq!(title.chapters.len(), 5);
+            assert_eq!(title.chapters[0].pgcn, (ti + 1) as u16);
+            assert_eq!(title.chapters[0].pgn, 1);
+            assert_eq!(title.chapters[4].pgn, 5);
         }
     }
 
