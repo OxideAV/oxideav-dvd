@@ -801,6 +801,7 @@ loop {
             break;
         }
         PlaybackEvent::Finished => break,
+        _ => break, // Stop on an unknown event.
     }
 }
 ```
@@ -862,11 +863,7 @@ assert_eq!(mai.cgms, Cgms::CopyNever);
 
 // Pack the player-facing CCI into the analog-output field
 // (b4-b3 CGMS, b2-b1 APS, b0 ASB).
-let cci = CopyControlInfo {
-    cgms: Cgms::CopyOnce,
-    aps: ApsType::Agc,
-    analog_source: true,
-};
+let cci = CopyControlInfo::new(Cgms::CopyOnce, ApsType::Agc, true);
 assert_eq!(cci.to_analog_field(), 0b0001_0011);
 assert_eq!(CopyControlInfo::from_analog_field(0b0001_0011), cci);
 ```
