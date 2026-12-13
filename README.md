@@ -901,7 +901,7 @@ This crate was written entirely against:
   `mpucoder-ifo_vmg.html`, `mpucoder-ifo_vts.html`,
   `mpucoder-pgc.html`, `stnsoft-vmindx.html` — community
   reverse-engineering references mirrored under
-  [`docs/container/dvd/application/`](../../docs/container/dvd/application/)
+  `docs/container/dvd/application/`
   for the VIDEO_TS layout, the IFO field layouts (VMGI_MAT /
   VTSI_MAT / TT_SRPT / VTS_PTT_SRPT / VTS_PGCI / VTS_C_ADT /
   VTSM_PGCI_UT / VMGM_PGCI_UT / VMG_VTS_ATRT / VMG_PTL_MAIT /
