@@ -34,7 +34,7 @@ mkv-output = ["dep:oxideav-core", "dep:oxideav-mkv"]
 # Optional under the `registry` feature so consumers can depend on
 # `oxideav-dvd` with `default-features = false` and avoid the framework
 # dependency tree entirely.
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 
 # Optional under the `mkv-output` feature — see the feature comment
 # above. Pin loose (`"0.0"`) so any patch-level mkv release picks up
